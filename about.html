@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Company History & Mission | TeraVolt Energy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --electric-blue: #00d4ff;
+            --deep-purple: #6366f1;
+            --neon-green: #10ff88;
+            --dark-bg: #0a0e27;
+            --card-bg: #151937;
+            --text-white: #ffffff;
+            --text-gray: #a0aec0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #00d4ff 0%, #10ff88 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 1.2rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-2);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--gradient-2);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            color: var(--dark-bg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Mission Section */
+        .mission {
+            padding: 6rem 2rem;
+        }
+
+        .mission-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .mission-content h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .mission-content p {
+            color: var(--text-gray);
+            line-height: 1.9;
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-visual {
+            background: var(--card-bg);
+            padding: 4rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mission-stat {
+            margin-bottom: 2.5rem;
+        }
+
+        .mission-stat h3 {
+            font-size: 3rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .mission-stat p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            padding: 6rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 75px;
+            top: 60px;
+            bottom: -60px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--electric-blue), var(--neon-green));
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-year {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .timeline-year::after {
+            content: '';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            border: 4px solid var(--dark-bg);
+        }
+
+        .timeline-content {
+            background: var(--dark-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Values Section */
+        .values {
+            padding: 6rem 2rem;
+        }
+
+        .values-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .value-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 25px 60px rgba(16, 255, 136, 0.2);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 6rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .team-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .team-card {
+            background: var(--dark-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--electric-blue);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .team-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: var(--electric-blue);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Certifications Section */
+        .certifications {
+            padding: 6rem 2rem;
+        }
+
+        .cert-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 4rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .cert-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--dark-bg);
+            border-radius: 15px;
+        }
+
+        .cert-badge {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-item p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .mission-container { grid-template-columns: 1fr; }
+            .timeline-item { grid-template-columns: 1fr; }
+            .timeline-item::before { display: none; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚡ TeraVolt</div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="metes.html">METES</a></li>
+                <li><a href="teravolt-virtual-office.html">Virtual Office</a></li>
+                <li><a href="store.html">Store</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+            <a href="contact.html" class="cta-nav">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Powering a Sustainable Future</h1>
+            <p>Since 2013, TeraVolt Energy has been at the forefront of renewable energy innovation, delivering cutting-edge solar, energy storage, and portable power solutions across Texas and beyond.</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="mission-container">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <p>At TeraVolt Energy, we are driven by a singular mission: to make clean, reliable, and affordable energy accessible to everyone. We believe that sustainable power should not be a luxury but a fundamental right.</p>
+                <p>Through innovative technology, exceptional service, and unwavering commitment to quality, we empower businesses, farms, and communities to take control of their energy future while reducing their environmental footprint.</p>
+                <p>Our licensed electrical contractors bring decades of combined experience, ensuring every installation meets the highest standards of safety, efficiency, and reliability.</p>
+            </div>
+            <div class="mission-visual">
+                <div class="mission-stat">
+                    <h3>13+</h3>
+                    <p>Years of Excellence</p>
+                </div>
+                <div class="mission-stat">
+                    <h3>500+</h3>
+                    <p>Systems Installed</p>
+                </div>
+                <div class="mission-stat">
+                    <h3>50MW+</h3>
+                    <p>Total Energy Capacity</p>
+                </div>
+                <div class="mission-stat">
+                    <h3>100%</h3>
+                    <p>Customer Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <h2 class="section-title">Our Journey</h2>
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-year">2013</div>
+                <div class="timeline-content">
+                    <h3>Company Founded</h3>
+                    <p>TeraVolt Energy established in New Braunfels, Texas, with a vision to revolutionize renewable energy access. Obtained Texas Electrical Contractor License (TECL #29751).</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2016</div>
+                <div class="timeline-content">
+                    <h3>First Major Commercial Installation</h3>
+                    <p>Completed our first large-scale commercial solar installation, establishing TeraVolt as a trusted provider for businesses seeking sustainable energy solutions.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2019</div>
+                <div class="timeline-content">
+                    <h3>Energy Storage Division Launched</h3>
+                    <p>Expanded into advanced battery storage systems, providing customers with complete energy independence and backup power capabilities.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2022</div>
+                <div class="timeline-content">
+                    <h3>Featured in Mother Earth News</h3>
+                    <p>Published comprehensive article on off-grid living solutions, reaching national audience and establishing thought leadership in sustainable energy.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2024</div>
+                <div class="timeline-content">
+                    <h3>Virtual Office Platform Debuts</h3>
+                    <p>Launched TeraVolt Virtual Office, providing customers with real-time monitoring, analytics, and control of their energy systems from anywhere.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2025</div>
+                <div class="timeline-content">
+                    <h3>METES System Unveiled</h3>
+                    <p>Introduced revolutionary Modular Expandable Transportable Energy System (METES), bringing portable, scalable power to industries across Texas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <h2 class="section-title">Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">💡</div>
+                <h3>Innovation</h3>
+                <p>We continuously push boundaries in renewable energy technology, developing cutting-edge solutions that meet tomorrow's challenges today.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3>Integrity</h3>
+                <p>Honest, transparent communication and ethical business practices guide every decision we make and every relationship we build.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">⚡</div>
+                <h3>Excellence</h3>
+                <p>We maintain the highest standards in every installation, service call, and customer interaction. Quality is never compromised.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">🌱</div>
+                <h3>Sustainability</h3>
+                <p>Environmental stewardship drives our mission. Every system we install contributes to a cleaner, healthier planet for future generations.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">🎓</div>
+                <h3>Education</h3>
+                <p>We empower our customers with knowledge, helping them understand and optimize their energy systems for maximum benefit.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">🏆</div>
+                <h3>Community</h3>
+                <p>Supporting local communities through partnerships, educational programs, and initiatives that promote renewable energy adoption.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <h2 class="section-title">Leadership Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👨</div>
+                <h3>Michael Rodriguez</h3>
+                <div class="team-role">Chief Executive Officer</div>
+                <p>20+ years experience in renewable energy sector. Licensed Master Electrician and NABCEP certified solar professional.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩</div>
+                <h3>Sarah Chen</h3>
+                <div class="team-role">Chief Technology Officer</div>
+                <p>Former Tesla energy engineer. PhD in Electrical Engineering from MIT. Leads METES system development.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👨</div>
+                <h3>David Thompson</h3>
+                <div class="team-role">VP of Operations</div>
+                <p>15 years managing large-scale solar installations. Expert in commercial and industrial energy systems.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩</div>
+                <h3>Jennifer Martinez</h3>
+                <div class="team-role">Director of Customer Success</div>
+                <p>Passionate about customer education and support. Oversees Virtual Office platform and training programs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications">
+        <div class="cert-container">
+            <h2 class="section-title">Licenses & Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <div class="cert-badge">⚡</div>
+                    <h4>TECL #29751</h4>
+                    <p>Texas Electrical Contractor License</p>
+                </div>
+
+                <div class="cert-item">
+                    <div class="cert-badge">☀️</div>
+                    <h4>NABCEP Certified</h4>
+                    <p>Solar PV Installation Professional</p>
+                </div>
+
+                <div class="cert-item">
+                    <div class="cert-badge">🔋</div>
+                    <h4>Energy Storage</h4>
+                    <p>Advanced Battery Systems Certified</p>
+                </div>
+
+                <div class="cert-item">
+                    <div class="cert-badge">✓</div>
+                    <h4>OSHA Compliant</h4>
+                    <p>Safety Standards & Training</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>⚡ TeraVolt Energy</h3>
+                <p>Licensed Texas Electrical Contractor - TECL #29751</p>
+                <p>PO Box 312287, New Braunfels, TX 78131-2287</p>
+                <p>Phone: 210-374-TERA (8372)</p>
+                <p>Email: info@tvnrg.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-links">
+                    <li><a href="metes.html">METES Systems</a></li>
+                    <li><a href="store.html">Solar Energy</a></li>
+                    <li><a href="store.html">Energy Storage</a></li>
+                    <li><a href="store.html">Store</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="teravolt-virtual-office.html">Virtual Office</a></li>
+                    <li><a href="home.html#applications">Commercial</a></li>
+                    <li><a href="home.html#applications">Industrial</a></li>
+                    <li><a href="home.html#applications">Agricultural</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2013-2026 TeraVolt Energy Inc. All rights reserved. Regulated by The Texas Department of Licensing and Regulation</p>
+        </div>
+    </footer>
+</body>
+</html>

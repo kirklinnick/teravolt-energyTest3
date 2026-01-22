@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store - Solar Panels, Batteries & METES Systems | TeraVolt Energy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --electric-blue: #00d4ff;
+            --deep-purple: #6366f1;
+            --neon-green: #10ff88;
+            --dark-bg: #0a0e27;
+            --card-bg: #151937;
+            --text-white: #ffffff;
+            --text-gray: #a0aec0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #00d4ff 0%, #10ff88 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 1.2rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-2);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--gradient-2);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            color: var(--dark-bg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 255, 136, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .categories-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .category-tag {
+            padding: 1rem 2rem;
+            background: var(--dark-bg);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .category-tag:hover, .category-tag.active {
+            border-color: var(--neon-green);
+            background: rgba(16, 255, 136, 0.1);
+            color: var(--neon-green);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 4rem;
+        }
+
+        .products-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.2);
+            border-color: rgba(16, 255, 136, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--electric-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-content {
+            padding: 2.5rem;
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(16, 255, 136, 0.1);
+            color: var(--neon-green);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .product-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-specs {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--dark-bg);
+            border-radius: 10px;
+        }
+
+        .product-specs li {
+            padding: 0.5rem 0;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .product-specs li strong {
+            color: var(--text-white);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-buy {
+            padding: 0.9rem 2rem;
+            background: var(--gradient-2);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 255, 136, 0.4);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--gradient-1);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .btn-secondary {
+            padding: 1.2rem 3rem;
+            background: transparent;
+            color: var(--text-white);
+            border: 2px solid var(--text-white);
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚡ TeraVolt</div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="metes.html">METES</a></li>
+                <li><a href="teravolt-virtual-office.html">Virtual Office</a></li>
+                <li><a href="store.html">Store</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+            <a href="contact.html" class="cta-nav">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Energy Products Store</h1>
+            <p>Premium solar panels, energy storage systems, and METES solutions for residential, commercial, and industrial applications.</p>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="categories-container">
+            <div class="category-tag active">All Products</div>
+            <div class="category-tag">Solar Panels</div>
+            <div class="category-tag">Batteries</div>
+            <div class="category-tag">METES Systems</div>
+            <div class="category-tag">Accessories</div>
+        </div>
+    </section>
+
+    <!-- Solar Panels Section -->
+    <section class="products">
+        <h2 class="section-title">Solar Panel Systems</h2>
+        <p class="section-subtitle">High-efficiency photovoltaic systems for maximum energy generation</p>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">☀️</div>
+                <div class="product-content">
+                    <span class="product-badge">BESTSELLER</span>
+                    <h3>TeraVolt Pro 400W Panel</h3>
+                    <p>Premium monocrystalline solar panel with industry-leading efficiency and 25-year warranty.</p>
+                    <ul class="product-specs">
+                        <li><strong>Power Output:</strong> <span>400W</span></li>
+                        <li><strong>Efficiency:</strong> <span>22%</span></li>
+                        <li><strong>Warranty:</strong> <span>25 Years</span></li>
+                        <li><strong>Dimensions:</strong> <span>2m x 1m</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$399</div>
+                        <button class="btn-buy">Request Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">☀️</div>
+                <div class="product-content">
+                    <span class="product-badge">POPULAR</span>
+                    <h3>TeraVolt Standard 350W Panel</h3>
+                    <p>Reliable polycrystalline solar panel ideal for residential and small commercial installations.</p>
+                    <ul class="product-specs">
+                        <li><strong>Power Output:</strong> <span>350W</span></li>
+                        <li><strong>Efficiency:</strong> <span>19%</span></li>
+                        <li><strong>Warranty:</strong> <span>20 Years</span></li>
+                        <li><strong>Dimensions:</strong> <span>1.9m x 1m</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$299</div>
+                        <button class="btn-buy">Request Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">☀️</div>
+                <div class="product-content">
+                    <span class="product-badge">COMMERCIAL</span>
+                    <h3>TeraVolt Industrial 500W Panel</h3>
+                    <p>Heavy-duty bifacial solar panel designed for large-scale commercial and industrial projects.</p>
+                    <ul class="product-specs">
+                        <li><strong>Power Output:</strong> <span>500W</span></li>
+                        <li><strong>Efficiency:</strong> <span>21.5%</span></li>
+                        <li><strong>Warranty:</strong> <span>30 Years</span></li>
+                        <li><strong>Dimensions:</strong> <span>2.2m x 1.1m</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$549</div>
+                        <button class="btn-buy">Request Quote</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Battery Systems Section -->
+    <section class="products" style="background: var(--card-bg); padding-top: 6rem;">
+        <h2 class="section-title">Energy Storage Systems</h2>
+        <p class="section-subtitle">Advanced battery solutions for reliable power storage and backup</p>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">🔋</div>
+                <div class="product-content">
+                    <span class="product-badge">RESIDENTIAL</span>
+                    <h3>TeraVolt PowerBank 10kWh</h3>
+                    <p>Compact lithium-ion battery system perfect for home energy storage and backup power.</p>
+                    <ul class="product-specs">
+                        <li><strong>Capacity:</strong> <span>10kWh</span></li>
+                        <li><strong>Max Output:</strong> <span>5kW</span></li>
+                        <li><strong>Cycles:</strong> <span>6,000+</span></li>
+                        <li><strong>Warranty:</strong> <span>10 Years</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$6,999</div>
+                        <button class="btn-buy">Request Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🔋</div>
+                <div class="product-content">
+                    <span class="product-badge">BESTSELLER</span>
+                    <h3>TeraVolt PowerPro 20kWh</h3>
+                    <p>High-capacity battery system for commercial applications and large residential installations.</p>
+                    <ul class="product-specs">
+                        <li><strong>Capacity:</strong> <span>20kWh</span></li>
+                        <li><strong>Max Output:</strong> <span>10kW</span></li>
+                        <li><strong>Cycles:</strong> <span>8,000+</span></li>
+                        <li><strong>Warranty:</strong> <span>12 Years</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$12,499</div>
+                        <button class="btn-buy">Request Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🔋</div>
+                <div class="product-content">
+                    <span class="product-badge">INDUSTRIAL</span>
+                    <h3>TeraVolt MegaStore 100kWh</h3>
+                    <p>Enterprise-grade battery storage system for industrial facilities and utility-scale projects.</p>
+                    <ul class="product-specs">
+                        <li><strong>Capacity:</strong> <span>100kWh</span></li>
+                        <li><strong>Max Output:</strong> <span>50kW</span></li>
+                        <li><strong>Cycles:</strong> <span>10,000+</span></li>
+                        <li><strong>Warranty:</strong> <span>15 Years</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$54,999</div>
+                        <button class="btn-buy">Request Quote</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METES Systems Section -->
+    <section class="products">
+        <h2 class="section-title">METES Systems</h2>
+        <p class="section-subtitle">Modular Expandable Transportable Energy Systems for ultimate flexibility</p>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">⚡</div>
+                <div class="product-content">
+                    <span class="product-badge">NEW</span>
+                    <h3>METES Compact</h3>
+                    <p>Entry-level portable energy system ideal for off-grid applications and temporary installations.</p>
+                    <ul class="product-specs">
+                        <li><strong>Power Output:</strong> <span>5kW</span></li>
+                        <li><strong>Battery:</strong> <span>10kWh</span></li>
+                        <li><strong>Solar:</strong> <span>2kW Panels</span></li>
+                        <li><strong>Setup Time:</strong> <span>2 Hours</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$14,999</div>
+                        <button class="btn-buy">Pre-Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">⚡</div>
+                <div class="product-content">
+                    <span class="product-badge">FEATURED</span>
+                    <h3>METES Pro</h3>
+                    <p>Professional-grade mobile energy system for commercial events and construction sites.</p>
+                    <ul class="product-specs">
+                        <li><strong>Power Output:</strong> <span>20kW</span></li>
+                        <li><strong>Battery:</strong> <span>40kWh</span></li>
+                        <li><strong>Solar:</strong> <span>8kW Panels</span></li>
+                        <li><strong>Setup Time:</strong> <span>3 Hours</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$44,999</div>
+                        <button class="btn-buy">Pre-Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">⚡</div>
+                <div class="product-content">
+                    <span class="product-badge">INDUSTRIAL</span>
+                    <h3>METES Mega</h3>
+                    <p>Industrial-scale transportable power station for large-scale operations and emergency response.</p>
+                    <ul class="product-specs">
+                        <li><strong>Power Output:</strong> <span>100kW</span></li>
+                        <li><strong>Battery:</strong> <span>200kWh</span></li>
+                        <li><strong>Solar:</strong> <span>40kW Panels</span></li>
+                        <li><strong>Setup Time:</strong> <span>4 Hours</span></li>
+                    </ul>
+                    <div class="product-footer">
+                        <div class="product-price">$189,999</div>
+                        <button class="btn-buy">Pre-Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Need Custom Configuration?</h2>
+        <p>Our energy experts can design a custom system tailored to your specific needs and budget.</p>
+        <a href="contact.html" class="btn-secondary">Contact Our Sales Team</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>⚡ TeraVolt Energy</h3>
+                <p>Licensed Texas Electrical Contractor - TECL #29751</p>
+                <p>PO Box 312287, New Braunfels, TX 78131-2287</p>
+                <p>Phone: 210-374-TERA (8372)</p>
+                <p>Email: info@tvnrg.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-links">
+                    <li><a href="metes.html">METES Systems</a></li>
+                    <li><a href="store.html">Solar Energy</a></li>
+                    <li><a href="store.html">Energy Storage</a></li>
+                    <li><a href="store.html">Store</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="teravolt-virtual-office.html">Virtual Office</a></li>
+                    <li><a href="home.html#applications">Commercial</a></li>
+                    <li><a href="home.html#applications">Industrial</a></li>
+                    <li><a href="home.html#applications">Agricultural</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2013-2026 TeraVolt Energy Inc. All rights reserved. Regulated by The Texas Department of Licensing and Regulation</p>
+        </div>
+    </footer>
+</body>
+</html>

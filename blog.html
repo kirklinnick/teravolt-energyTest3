@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Community Forum | TeraVolt Energy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --electric-blue: #00d4ff;
+            --deep-purple: #6366f1;
+            --neon-green: #10ff88;
+            --dark-bg: #0a0e27;
+            --card-bg: #151937;
+            --text-white: #ffffff;
+            --text-gray: #a0aec0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #00d4ff 0%, #10ff88 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 1.2rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-2);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--gradient-2);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            color: var(--dark-bg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .categories-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .category-tag {
+            padding: 1rem 2rem;
+            background: var(--dark-bg);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .category-tag:hover, .category-tag.active {
+            border-color: var(--neon-green);
+            background: rgba(16, 255, 136, 0.1);
+            color: var(--neon-green);
+        }
+
+        /* Featured Article */
+        .featured-article {
+            padding: 6rem 2rem;
+        }
+
+        .featured-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .featured-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            transition: all 0.4s;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 70px rgba(0, 212, 255, 0.2);
+        }
+
+        .featured-image {
+            height: 100%;
+            min-height: 400px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+        }
+
+        .featured-content {
+            padding: 3rem 3rem 3rem 0;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(16, 255, 136, 0.1);
+            color: var(--neon-green);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .featured-author {
+            color: var(--electric-blue);
+            font-weight: 600;
+        }
+
+        .featured-date {
+            color: var(--text-gray);
+        }
+
+        .featured-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .featured-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-read-more {
+            padding: 1rem 2.5rem;
+            background: var(--gradient-2);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-read-more:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 255, 136, 0.4);
+        }
+
+        /* Articles Grid */
+        .articles-section {
+            padding: 6rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+        }
+
+        .articles-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .article-card {
+            background: var(--dark-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.2);
+            border-color: rgba(16, 255, 136, 0.3);
+        }
+
+        .article-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--electric-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 2rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--electric-blue);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .article-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .article-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .author-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .article-date {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Forum Section */
+        .forum-section {
+            padding: 6rem 2rem;
+        }
+
+        .forum-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .forum-thread {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .forum-thread:hover {
+            border-color: var(--electric-blue);
+            transform: translateX(5px);
+        }
+
+        .thread-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .thread-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .thread-meta {
+            display: flex;
+            gap: 2rem;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .thread-stats {
+            text-align: right;
+        }
+
+        .thread-replies {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--neon-green);
+        }
+
+        .thread-label {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            padding: 6rem 2rem;
+            background: var(--gradient-1);
+            text-align: center;
+        }
+
+        .newsletter-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .newsletter h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1.2rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: var(--text-white);
+            font-size: 1rem;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form button {
+            padding: 1.2rem 3rem;
+            background: var(--text-white);
+            color: var(--deep-purple);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .featured-card { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+            .forum-thread { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚡ TeraVolt</div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="metes.html">METES</a></li>
+                <li><a href="teravolt-virtual-office.html">Virtual Office</a></li>
+                <li><a href="store.html">Store</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+            <a href="contact.html" class="cta-nav">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Blog & Community</h1>
+            <p>Expert insights, technical guides, and community discussions about renewable energy, solar systems, and sustainable living.</p>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="categories-container">
+            <div class="category-tag active">All Posts</div>
+            <div class="category-tag">Solar Energy</div>
+            <div class="category-tag">Energy Storage</div>
+            <div class="category-tag">METES Systems</div>
+            <div class="category-tag">Installation Guides</div>
+            <div class="category-tag">Industry News</div>
+            <div class="category-tag">Case Studies</div>
+        </div>
+    </section>
+
+    <!-- Featured Article -->
+    <section class="featured-article">
+        <div class="featured-container">
+            <div class="featured-card">
+                <div class="featured-image">⚡</div>
+                <div class="featured-content">
+                    <span class="featured-badge">FEATURED ARTICLE</span>
+                    <div class="featured-meta">
+                        <span class="featured-author">Dr. Sarah Chen</span>
+                        <span class="featured-date">January 20, 2025</span>
+                    </div>
+                    <h2>The Future of Portable Power: Understanding METES Technology</h2>
+                    <p>An in-depth exploration of Modular Expandable Transportable Energy Systems and how this revolutionary technology is transforming commercial, industrial, and agricultural power solutions. Learn about the engineering breakthroughs that make METES possible and why industry experts are calling it the future of portable energy.</p>
+                    <a href="#" class="btn-read-more">Read Full Article</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Articles -->
+    <section class="articles-section">
+        <h2 class="section-title">Recent Articles</h2>
+        <div class="articles-grid">
+            <div class="article-card">
+                <div class="article-image">☀️</div>
+                <div class="article-content">
+                    <span class="article-category">Solar Energy</span>
+                    <h3>Maximizing Solar Panel Efficiency in Texas Heat</h3>
+                    <p>Texas summers are hot, but that doesn't mean your solar panels have to suffer. Learn proven techniques to maintain peak efficiency even in extreme temperatures.</p>
+                    <div class="article-meta">
+                        <div class="article-author">
+                            <div class="author-avatar">👨</div>
+                            <span class="author-name">Michael Rodriguez</span>
+                        </div>
+                        <span class="article-date">Jan 15, 2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image">🔋</div>
+                <div class="article-content">
+                    <span class="article-category">Energy Storage</span>
+                    <h3>Battery Storage 101: What Every Homeowner Should Know</h3>
+                    <p>Demystifying home battery storage systems. From capacity to cycles, understand the key specifications that matter for your energy independence.</p>
+                    <div class="article-meta">
+                        <div class="article-author">
+                            <div class="author-avatar">👩</div>
+                            <span class="author-name">Jennifer Martinez</span>
+                        </div>
+                        <span class="article-date">Jan 12, 2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image">💰</div>
+                <div class="article-content">
+                    <span class="article-category">Case Studies</span>
+                    <h3>ROI Analysis: Commercial Solar Installation in San Antonio</h3>
+                    <p>Real numbers from a 500kW commercial installation. See how one business achieved 45% energy cost reduction and 4.2 year payback period.</p>
+                    <div class="article-meta">
+                        <div class="article-author">
+                            <div class="author-avatar">👨</div>
+                            <span class="author-name">David Thompson</span>
+                        </div>
+                        <span class="article-date">Jan 8, 2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image">🌾</div>
+                <div class="article-content">
+                    <span class="article-category">Agriculture</span>
+                    <h3>Solar-Powered Irrigation: A Farm's Journey to Energy Independence</h3>
+                    <p>How one Texas farm reduced operating costs by 60% with solar-powered irrigation systems. A detailed case study with lessons learned.</p>
+                    <div class="article-meta">
+                        <div class="article-author">
+                            <div class="author-avatar">👩</div>
+                            <span class="author-name">Sarah Chen</span>
+                        </div>
+                        <span class="article-date">Jan 5, 2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image">🔧</div>
+                <div class="article-content">
+                    <span class="article-category">Installation Guides</span>
+                    <h3>Pre-Installation Checklist: What to Prepare Before Solar Installation</h3>
+                    <p>Essential preparation steps to ensure smooth solar panel installation. What homeowners and businesses need to know before installation day.</p>
+                    <div class="article-meta">
+                        <div class="article-author">
+                            <div class="author-avatar">👨</div>
+                            <span class="author-name">Michael Rodriguez</span>
+                        </div>
+                        <span class="article-date">Dec 28, 2024</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card">
+                <div class="article-image">📊</div>
+                <div class="article-content">
+                    <span class="article-category">Industry News</span>
+                    <h3>2025 Solar Industry Trends: What to Expect This Year</h3>
+                    <p>Expert predictions for the solar energy sector in 2025. New technologies, policy changes, and market trends affecting renewable energy adoption.</p>
+                    <div class="article-meta">
+                        <div class="article-author">
+                            <div class="author-avatar">👩</div>
+                            <span class="author-name">Sarah Chen</span>
+                        </div>
+                        <span class="article-date">Dec 20, 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Forum -->
+    <section class="forum-section">
+        <h2 class="section-title">Community Forum</h2>
+        <div class="forum-grid">
+            <div class="forum-thread">
+                <div class="thread-icon">💬</div>
+                <div class="thread-content">
+                    <h4>Best practices for cleaning solar panels in dusty conditions?</h4>
+                    <div class="thread-meta">
+                        <span>Started by JohnD123</span>
+                        <span>Last reply 2 hours ago</span>
+                    </div>
+                </div>
+                <div class="thread-stats">
+                    <div class="thread-replies">24</div>
+                    <div class="thread-label">replies</div>
+                </div>
+            </div>
+
+            <div class="forum-thread">
+                <div class="thread-icon">💬</div>
+                <div class="thread-content">
+                    <h4>METES system deployment experiences - share your stories!</h4>
+                    <div class="thread-meta">
+                        <span>Started by SolarPro_TX</span>
+                        <span>Last reply 4 hours ago</span>
+                    </div>
+                </div>
+                <div class="thread-stats">
+                    <div class="thread-replies">18</div>
+                    <div class="thread-label">replies</div>
+                </div>
+            </div>
+
+            <div class="forum-thread">
+                <div class="thread-icon">💬</div>
+                <div class="thread-content">
+                    <h4>Battery storage sizing for commercial operations</h4>
+                    <div class="thread-meta">
+                        <span>Started by TechManager</span>
+                        <span>Last reply 1 day ago</span>
+                    </div>
+                </div>
+                <div class="thread-stats">
+                    <div class="thread-replies">32</div>
+                    <div class="thread-label">replies</div>
+                </div>
+            </div>
+
+            <div class="forum-thread">
+                <div class="thread-icon">💬</div>
+                <div class="thread-content">
+                    <h4>Texas incentives and rebates - 2025 update</h4>
+                    <div class="thread-meta">
+                        <span>Started by EnergyExpert</span>
+                        <span>Last reply 2 days ago</span>
+                    </div>
+                </div>
+                <div class="thread-stats">
+                    <div class="thread-replies">45</div>
+                    <div class="thread-label">replies</div>
+                </div>
+            </div>
+
+            <div class="forum-thread">
+                <div class="thread-icon">💬</div>
+                <div class="thread-content">
+                    <h4>Off-grid living success stories and challenges</h4>
+                    <div class="thread-meta">
+                        <span>Started by OffGridLife</span>
+                        <span>Last reply 3 days ago</span>
+                    </div>
+                </div>
+                <div class="thread-stats">
+                    <div class="thread-replies">67</div>
+                    <div class="thread-label">replies</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Stay Informed</h2>
+            <p>Subscribe to our newsletter for the latest articles, industry insights, and exclusive content delivered to your inbox.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>⚡ TeraVolt Energy</h3>
+                <p>Licensed Texas Electrical Contractor - TECL #29751</p>
+                <p>PO Box 312287, New Braunfels, TX 78131-2287</p>
+                <p>Phone: 210-374-TERA (8372)</p>
+                <p>Email: info@tvnrg.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-links">
+                    <li><a href="metes.html">METES Systems</a></li>
+                    <li><a href="store.html">Solar Energy</a></li>
+                    <li><a href="store.html">Energy Storage</a></li>
+                    <li><a href="store.html">Store</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="teravolt-virtual-office.html">Virtual Office</a></li>
+                    <li><a href="home.html#applications">Commercial</a></li>
+                    <li><a href="home.html#applications">Industrial</a></li>
+                    <li><a href="home.html#applications">Agricultural</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2013-2026 TeraVolt Energy Inc. All rights reserved. Regulated by The Texas Department of Licensing and Regulation</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeraVolt Energy Inc. - Solar, Energy Storage & METES™ Systems</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --secondary-green: #00a86b;
+            --accent-orange: #ff6b35;
+            --dark-navy: #1a2332;
+            --light-gray: #f5f7fa;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, #2c3e50 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text .highlight {
+            color: var(--secondary-green);
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+            margin-top: -4px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-green);
+        }
+
+        /* Announcement Banner */
+        .announcement {
+            background: linear-gradient(90deg, var(--accent-orange), #ff8c5a);
+            color: var(--white);
+            padding: 1rem 2rem;
+            text-align: center;
+            font-weight: 500;
+            animation: slideDown 0.5s ease;
+        }
+
+        .announcement strong {
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,102,204,0.95) 0%, rgba(0,168,107,0.9) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a2332" width="1200" height="800"/><circle cx="200" cy="200" r="150" fill="rgba(255,255,255,0.03)"/><circle cx="1000" cy="600" r="200" fill="rgba(255,255,255,0.03)"/><circle cx="600" cy="400" r="100" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--white));
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #ff5722;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .underline {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-green));
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-color: var(--secondary-green);
+        }
+
+        .product-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 30px rgba(0,102,204,0.2);
+        }
+
+        .product-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .product-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Applications Section */
+        .applications {
+            padding: 6rem 2rem;
+            background: var(--light-gray);
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .app-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid transparent;
+        }
+
+        .app-card:nth-child(1) { border-left-color: #ff6b35; }
+        .app-card:nth-child(2) { border-left-color: #00a86b; }
+        .app-card:nth-child(3) { border-left-color: #0066cc; }
+        .app-card:nth-child(4) { border-left-color: #9b59b6; }
+        .app-card:nth-child(5) { border-left-color: #f39c12; }
+
+        .app-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .app-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-card h4 {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        /* News Section */
+        .news {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .news-content {
+            padding: 2rem;
+        }
+
+        .news-date {
+            color: var(--secondary-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .news-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--dark-navy);
+            color: var(--white);
+        }
+
+        .contact .section-title {
+            color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: rgba(0,168,107,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-green);
+        }
+
+        .contact-card p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+        }
+
+        .contact-card a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--secondary-green);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0d1117;
+            color: rgba(255,255,255,0.7);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .license-info {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            margin-top: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--secondary-green);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .products-grid,
+            .apps-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo-section">
+                <div class="logo-text">TeraVolt <span class="highlight">Energy</span></div>
+                <div class="tagline">Powering Innovation</div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#metes">METES</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#virtualoffice">Virtual Office</a></li>
+                <li><a href="#store">Store</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#blog">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Announcement Banner -->
+    <div class="announcement">
+        <strong>NEW:</strong> TeraVolt Energy announces Modular Expandable Transportable Energy System (METES™) Rollout
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Innovative Energy Solutions for Tomorrow</h1>
+            <p class="subtitle">Leading provider of Solar Energy, Energy Storage, and METES™ systems across Texas and beyond</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Get Started Today</a>
+                <a href="#products" class="btn btn-secondary">Explore Solutions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Core Solutions</h2>
+                <div class="underline"></div>
+                <p class="section-subtitle">Cutting-edge energy technology designed for reliability, efficiency, and sustainability</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">☀️</div>
+                    <h3>Solar Energy</h3>
+                    <p>High-efficiency photovoltaic systems engineered for maximum power generation. Our solar solutions deliver reliable, clean energy for residential, commercial, and industrial applications with industry-leading performance.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🔋</div>
+                    <h3>Energy Storage</h3>
+                    <p>Advanced battery storage systems that provide uninterrupted power when you need it most. Store excess energy efficiently and ensure power availability during peak demand or grid outages.</p>
+                </div>
+                <div class="product-card" id="metes">
+                    <div class="product-icon">⚡</div>
+                    <h3>METES™ Systems</h3>
+                    <p>Modular Expandable Transportable Energy Systems - our revolutionary portable power solution. Flexible, scalable, and mobile energy infrastructure designed for diverse applications and challenging environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section class="applications" id="applications">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Application Areas</h2>
+                <div class="underline"></div>
+                <p class="section-subtitle">Versatile energy solutions serving diverse industries and environments</p>
+            </div>
+            <div class="apps-grid">
+                <div class="app-card">
+                    <div class="app-icon">🏕️</div>
+                    <h4>Off-Grid</h4>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🚚</div>
+                    <h4>Transportable</h4>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🏢</div>
+                    <h4>Commercial</h4>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🏭</div>
+                    <h4>Industrial</h4>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🌾</div>
+                    <h4>Agricultural</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Latest News & Updates</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">🎓</div>
+                    <div class="news-content">
+                        <div class="news-date">Recent</div>
+                        <h3>Featured in Texas A&M Agrilife Magazine</h3>
+                        <p>TeraVolt Energy's innovative solutions highlighted in leading agricultural publication, showcasing our commitment to sustainable farming applications.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">🤝</div>
+                    <div class="news-content">
+                        <div class="news-date">2024</div>
+                        <h3>Sponsored Texas A&M Senior Capstone Teams</h3>
+                        <p>Proud to support the next generation of engineers through partnership with Texas A&M University's engineering program.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">📰</div>
+                    <div class="news-content">
+                        <div class="news-date">February 2022</div>
+                        <h3>Published in Mother Earth News</h3>
+                        <p>Our off-grid living solutions featured in the February 2022 issue of Mother Earth News, demonstrating practical sustainable energy applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="underline"></div>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Ready to power your future? Contact us today for a consultation</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>PO Box 312287<br>New Braunfels, TX<br>78131-2287</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <p><a href="tel:210-374-8372">210-374-TERA (8372)</a></p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:info@tvnrg.com">info@tvnrg.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="about">
+        <div class="footer-content">
+            <p>&copy; 2013-2026 TeraVolt Energy Inc. All rights reserved.</p>
+            <div class="license-info">
+                <p><strong>Licensed Texas Electrical Contractor - TECL #29751</strong></p>
+                <p>Regulated by The Texas Department of Licensing and Regulation</p>
+                <p>P.O. Box 12157, Austin, Texas 78711</p>
+                <p style="margin-top: 1rem;">Phone: <a href="tel:1-800-803-9202" style="color: var(--secondary-green);">1-800-803-9202</a> | <a href="tel:512-463-6599" style="color: var(--secondary-green);">512-463-6599</a></p>
+                <p>Website: <a href="https://www.tdlr.texas.gov" style="color: var(--secondary-green);">www.tdlr.texas.gov</a></p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#metes">METES</a>
+                <a href="#virtualoffice">Virtual Office</a>
+                <a href="#store">Store</a>
+                <a href="#products">Products</a>
+                <a href="#news">News</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+                <a href="#blog">Blog</a>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem;">Website built by Link Logical Solutions</p>
+        </div>
+    </footer>
+</body>
+</html>

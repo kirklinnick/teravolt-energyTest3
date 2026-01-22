@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Announcements | TeraVolt Energy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --electric-blue: #00d4ff;
+            --deep-purple: #6366f1;
+            --neon-green: #10ff88;
+            --dark-bg: #0a0e27;
+            --card-bg: #151937;
+            --text-white: #ffffff;
+            --text-gray: #a0aec0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #00d4ff 0%, #10ff88 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 1.2rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-2);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--gradient-2);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            color: var(--dark-bg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Featured News */
+        .featured-news {
+            padding: 6rem 2rem;
+        }
+
+        .featured-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .featured-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            transition: all 0.4s;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 70px rgba(0, 212, 255, 0.2);
+        }
+
+        .featured-image {
+            height: 100%;
+            min-height: 400px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+        }
+
+        .featured-content {
+            padding: 3rem 3rem 3rem 0;
+        }
+
+        .featured-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(16, 255, 136, 0.1);
+            color: var(--neon-green);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .featured-date {
+            color: var(--electric-blue);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .featured-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .featured-content p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-read-more {
+            padding: 1rem 2.5rem;
+            background: var(--gradient-2);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-read-more:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 255, 136, 0.4);
+        }
+
+        /* News Grid */
+        .news-section {
+            padding: 6rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+        }
+
+        .news-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .news-card {
+            background: var(--dark-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 212, 255, 0.2);
+            border-color: rgba(16, 255, 136, 0.3);
+        }
+
+        .news-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--deep-purple), var(--electric-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .news-content {
+            padding: 2rem;
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .news-date {
+            color: var(--neon-green);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .news-category {
+            color: var(--electric-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .news-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .news-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .news-link {
+            color: var(--electric-blue);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .news-link:hover {
+            color: var(--neon-green);
+        }
+
+        /* Press Section */
+        .press-section {
+            padding: 6rem 2rem;
+        }
+
+        .press-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .press-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .press-card:hover {
+            transform: scale(1.02);
+            border-color: var(--electric-blue);
+        }
+
+        .press-source {
+            font-size: 0.9rem;
+            color: var(--electric-blue);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .press-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .press-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .featured-card { grid-template-columns: 1fr; }
+            .news-grid, .press-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">⚡ TeraVolt</div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="metes.html">METES</a></li>
+                <li><a href="teravolt-virtual-office.html">Virtual Office</a></li>
+                <li><a href="store.html">Store</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+            <a href="contact.html" class="cta-nav">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>News & Announcements</h1>
+            <p>Stay updated with the latest developments, partnerships, and innovations from TeraVolt Energy.</p>
+        </div>
+    </section>
+
+    <!-- Featured News -->
+    <section class="featured-news">
+        <div class="featured-container">
+            <div class="featured-card">
+                <div class="featured-image">⚡</div>
+                <div class="featured-content">
+                    <span class="featured-badge">FEATURED ANNOUNCEMENT</span>
+                    <div class="featured-date">January 17, 2025</div>
+                    <h2>TeraVolt Energy Announces METES System Rollout</h2>
+                    <p>We are excited to announce the official rollout of our revolutionary Modular Expandable Transportable Energy System (METES). This groundbreaking technology represents years of research and development, bringing portable, scalable power solutions to commercial, industrial, and agricultural markets across Texas and beyond.</p>
+                    <a href="blog.html" class="btn-read-more">Read Full Announcement</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent News -->
+    <section class="news-section">
+        <h2 class="section-title">Recent Updates</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-image">🏆</div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-date">December 2024</span>
+                        <span class="news-category">Awards</span>
+                    </div>
+                    <h3>TeraVolt Energy Named Texas Clean Energy Leader</h3>
+                    <p>Recognized by the Texas Renewable Energy Industries Alliance for outstanding contributions to clean energy adoption and innovation in energy storage systems.</p>
+                    <a href="#" class="news-link">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image">🤝</div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-date">November 2024</span>
+                        <span class="news-category">Partnership</span>
+                    </div>
+                    <h3>Partnership with Texas A&M University Expands</h3>
+                    <p>TeraVolt Energy announces continued support for senior capstone engineering projects, fostering innovation and training the next generation of energy professionals.</p>
+                    <a href="#" class="news-link">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image">🌾</div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-date">October 2024</span>
+                        <span class="news-category">Agriculture</span>
+                    </div>
+                    <h3>Agricultural Energy Solutions Pilot Program Success</h3>
+                    <p>Our pilot program delivering renewable energy to Texas farms shows remarkable results, with participating farms reporting 45% reduction in energy costs.</p>
+                    <a href="#" class="news-link">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image">💡</div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-date">September 2024</span>
+                        <span class="news-category">Innovation</span>
+                    </div>
+                    <h3>New Battery Technology Increases Storage Efficiency</h3>
+                    <p>TeraVolt Energy implements next-generation battery management systems, achieving 30% improvement in energy storage efficiency and lifespan.</p>
+                    <a href="#" class="news-link">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image">🏗️</div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-date">August 2024</span>
+                        <span class="news-category">Projects</span>
+                    </div>
+                    <h3>Major Commercial Installation Completed in San Antonio</h3>
+                    <p>Successfully deployed 500kW solar array with integrated battery storage for major commercial facility, representing one of the largest installations in South Texas.</p>
+                    <a href="#" class="news-link">Read More →</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image">📱</div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-date">July 2024</span>
+                        <span class="news-category">Technology</span>
+                    </div>
+                    <h3>Virtual Office Platform Receives Major Update</h3>
+                    <p>Enhanced monitoring capabilities, improved mobile experience, and new predictive maintenance features now available to all Virtual Office users.</p>
+                    <a href="#" class="news-link">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Coverage -->
+    <section class="press-section">
+        <h2 class="section-title">Press Coverage</h2>
+        <div class="press-grid">
+            <div class="press-card">
+                <div class="press-source">TEXAS A&M AGRILIFE MAGAZINE</div>
+                <h4>Innovative Energy Solutions for Modern Agriculture</h4>
+                <p>Feature article highlighting TeraVolt Energy's commitment to sustainable farming and agricultural applications.</p>
+            </div>
+
+            <div class="press-card">
+                <div class="press-source">MOTHER EARTH NEWS</div>
+                <h4>Off-Grid Living Made Accessible</h4>
+                <p>Published article on practical approaches to off-grid energy systems and sustainable living solutions.</p>
+            </div>
+
+            <div class="press-card">
+                <div class="press-source">TEXAS BUSINESS JOURNAL</div>
+                <h4>Clean Energy Companies Leading Texas Innovation</h4>
+                <p>TeraVolt Energy recognized among top renewable energy companies driving economic growth in Texas.</p>
+            </div>
+
+            <div class="press-card">
+                <div class="press-source">SOLAR POWER WORLD</div>
+                <h4>Modular Energy Systems: The Future of Portable Power</h4>
+                <p>Industry analysis featuring METES technology and its potential impact on commercial energy markets.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>⚡ TeraVolt Energy</h3>
+                <p>Licensed Texas Electrical Contractor - TECL #29751</p>
+                <p>PO Box 312287, New Braunfels, TX 78131-2287</p>
+                <p>Phone: 210-374-TERA (8372)</p>
+                <p>Email: info@tvnrg.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-links">
+                    <li><a href="metes.html">METES Systems</a></li>
+                    <li><a href="store.html">Solar Energy</a></li>
+                    <li><a href="store.html">Energy Storage</a></li>
+                    <li><a href="store.html">Store</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="teravolt-virtual-office.html">Virtual Office</a></li>
+                    <li><a href="home.html#applications">Commercial</a></li>
+                    <li><a href="home.html#applications">Industrial</a></li>
+                    <li><a href="home.html#applications">Agricultural</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2013-2026 TeraVolt Energy Inc. All rights reserved. Regulated by The Texas Department of Licensing and Regulation</p>
+        </div>
+    </footer>
+</body>
+</html>
